@@ -50,8 +50,16 @@ docs = [
 # populated as their phases land. Their existence here is a contract:
 # `uv sync --extra vision` etc. must always succeed.
 vision = []
-tabular = []
-xai = []
+tabular = [
+    "scikit-learn>=1.5",
+    "numpy>=1.26",
+    "joblib>=1.4",
+]
+xai = [
+    "shap>=0.46",
+    "numba>=0.60",
+    "matplotlib>=3.8",
+]
 app = []
 
 [build-system]
@@ -111,6 +119,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+"src/medxai/fna/*" = ["N803", "N806"]
+"tests/unit/test_fna.py" = ["N803", "N806"]
 "tests/**" = ["PLR2004", "S101", "ARG"]
 "scripts/**" = ["PLR0915"]
 
@@ -136,6 +146,10 @@ files = ["src/medxai"]
 [[tool.mypy.overrides]]
 module = ["tests.*", "scripts.*"]
 ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "joblib.*", "shap.*", "matplotlib.*"]
+ignore_missing_imports = true
 
 # ---------------- Pytest ----------------
 [tool.pytest.ini_options]

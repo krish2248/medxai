@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedXAI — explainable breast-cancer FNA classifier (research demo)</title>
+<meta name="description" content="An explainable classifier for breast fine-needle-aspirate measurements: calibrated probability with an uncertainty interval, exact SHAP explanation, a counterfactual, and a model card. Research and education only.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="warn" role="note"><b>Research and education only.</b> Not a medical device, not clinically validated. Do not use for any health decision.</div>
+<header class="head">
+  <div><p class="eyebrow">MedXAI · slice 1</p><h1>Breast FNA classifier — explained</h1></div>
+  <nav role="tablist" aria-label="Sections"><button role="tab" aria-selected="true" data-tab="report">Report</button><button role="tab" aria-selected="false" data-tab="card">Model card</button></nav>
+</header>
+<main>
+  <section id="tab-report">
+    <div class="layout">
+      <aside class="panel">
+        <h2>Sample</h2>
+        <label>Test case <select id="case"></select></label>
+        <p class="muted small">Cases come from the held-out test set. Adjust the ten most influential measurements below; the other 20 stay at the case's values.</p>
+        <div id="sliders"></div>
+        <button class="btn" id="reset">Reset to case</button>
+      </aside>
+      <div class="report">
+        <section class="panel result">
+          <h2>Result</h2>
+          <div class="prob"><span id="prob" class="big"></span><span class="label">probability of malignancy</span></div>
+          <div class="scale" aria-hidden="true"><div class="track"><i id="band"></i><b id="mark"></b><s id="thr"></s></div><div class="ends"><span>0</span><span>decision threshold</span><span>1</span></div></div>
+          <p id="interval" class="muted"></p>
+          <p id="decision" class="decision"></p>
+        </section>
+        <section class="panel">
+          <h2>Why — contributions (SHAP)</h2>
+          <p class="muted small">How much each measurement pushes the log-odds up (towards malignant) or down, compared with the average training sample. Exact for this linear model.</p>
+          <div id="waterfall"></div>
+          <p id="why" class="plain"></p>
+        </section>
+        <section class="panel">
+          <h2>What would change the decision</h2>
+          <p id="cf" class="plain"></p>
+          <p class="muted small">The smallest change, in standardised units, to the size/shape/texture measurements that moves the result to the other side of the threshold. It shows what the decision hinges on — it is not something a patient can change.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="tab-card" hidden>
+    <div class="panel prose" id="card"></div>
+  </section>
+</main>
+<footer class="foot">MedXAI by <a href="https://github.com/krish2248">Krish Soni</a> · <a href="https://github.com/krish2248/medxai">source, notebook and model card</a> · data: Wisconsin Diagnostic Breast Cancer (UCI, CC BY 4.0)</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

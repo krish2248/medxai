@@ -1,0 +1,147 @@
+{
+  "dataset": {
+    "name": "Wisconsin Diagnostic Breast Cancer (UCI)",
+    "n": 569,
+    "n_malignant": 212,
+    "n_features": 30,
+    "n_train": 426,
+    "n_test": 143
+  },
+  "nested_cv": {
+    "logistic": {
+      "roc_auc": 0.9951711304265893,
+      "pr_auc": 0.9903662985886602,
+      "brier": 0.02106824041571986
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.995124019503922,
+      "pr_auc": 0.99298615518439,
+      "brier": 0.024297568875779003
+    }
+  },
+  "chosen": {
+    "model": "logistic regression (standardised features)",
+    "C": 0.3
+  },
+  "test": {
+    "threshold": 0.5144995730507966,
+    "roc_auc": 0.9853249475890985,
+    "pr_auc": 0.9850054288514478,
+    "brier": 0.029466891326091756,
+    "sensitivity": 0.9245283018867925,
+    "specificity": 0.9888888888888889,
+    "tp": 49,
+    "fn": 4,
+    "tn": 89,
+    "fp": 1,
+    "ci95": {
+      "roc_auc": [
+        0.958758462516301,
+        1.0
+      ],
+      "pr_auc": [
+        0.9609221880528495,
+        0.9999999999999999
+      ],
+      "brier": [
+        0.011508149166793016,
+        0.05247463733637135
+      ],
+      "sensitivity": [
+        0.8484683794466403,
+        0.9827586206896551
+      ],
+      "specificity": [
+        0.9647058823529412,
+        1.0
+      ]
+    },
+    "reliability": [
+      {
+        "predicted": 0.028544293960712525,
+        "observed": 0.034482758620689655,
+        "n": 87
+      },
+      {
+        "predicted": 0.30472901915012796,
+        "observed": 0.0,
+        "n": 5
+      },
+      {
+        "predicted": 0.4964212689092649,
+        "observed": 0.5,
+        "n": 2
+      },
+      {
+        "predicted": 0.6674373218273371,
+        "observed": 1.0,
+        "n": 4
+      },
+      {
+        "predicted": 0.9842194886657205,
+        "observed": 1.0,
+        "n": 45
+      }
+    ],
+    "n_test": 143,
+    "n_malignant_test": 53
+  },
+  "test_gradient_boosting": {
+    "roc_auc": 0.9834381551362683,
+    "pr_auc": 0.9826573113579349,
+    "brier": 0.027768032066802815,
+    "sensitivity": 0.9433962264150944,
+    "specificity": 0.9777777777777777
+  },
+  "global_importance": [
+    {
+      "feature": "worst texture",
+      "mean_abs_shap": 0.8237446428708725
+    },
+    {
+      "feature": "worst radius",
+      "mean_abs_shap": 0.5640584844976945
+    },
+    {
+      "feature": "worst concave points",
+      "mean_abs_shap": 0.5250454680665767
+    },
+    {
+      "feature": "worst concavity",
+      "mean_abs_shap": 0.49762074892875935
+    },
+    {
+      "feature": "worst smoothness",
+      "mean_abs_shap": 0.4947133713841757
+    },
+    {
+      "feature": "worst perimeter",
+      "mean_abs_shap": 0.4882100505890314
+    },
+    {
+      "feature": "worst area",
+      "mean_abs_shap": 0.48578394697279487
+    },
+    {
+      "feature": "mean concave points",
+      "mean_abs_shap": 0.46054552997655546
+    },
+    {
+      "feature": "mean concavity",
+      "mean_abs_shap": 0.4463973536703987
+    },
+    {
+      "feature": "mean texture",
+      "mean_abs_shap": 0.36253825925848393
+    }
+  ],
+  "faithfulness": {
+    "top_k_mean_change": 0.10379803628281958,
+    "random_k_mean_change": 0.028458221820936932,
+    "k": 5.0
+  },
+  "interval": {
+    "method": "200-model bootstrap ensemble, 5th-95th percentile",
+    "median_width_test": 0.007053777823204363
+  }
+}
