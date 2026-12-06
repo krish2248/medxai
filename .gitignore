@@ -119,3 +119,4 @@ kaggle.json
 
 # --- Claude Code local cache ---
 .claude/
+models/

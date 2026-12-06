@@ -1,116 +1,38 @@
 <!-- markdownlint-disable MD041 -->
-<div align="center">
+# MedXAI — explainable medical ML, one finished slice at a time
 
-# MedXAI
+> **Research and educational tool only. Not a medical device, not clinically validated. Do not use it to make health decisions — consult a licensed clinician.**
 
-**Multi-Modal Medical Explainable AI + Wellness Atlas**
+![The demo](docs/screenshot.png)
 
-*Predict, explain, and learn from medical data — responsibly.*
+**Live demo:** https://krish2248.github.io/medxai/ · **Notebook:** [`notebooks/01_fna_classifier.ipynb`](notebooks/01_fna_classifier.ipynb) · **Model card:** [`MODEL_CARD.md`](MODEL_CARD.md)
 
-[![CI](https://github.com/krish2248/medxai/actions/workflows/ci.yml/badge.svg)](https://github.com/krish2248/medxai/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](pyproject.toml)
-[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
+## Slice 1: breast fine-needle-aspirate classifier
+Wisconsin Diagnostic Breast Cancer data (569 samples, 30 nuclear measurements). Logistic regression vs gradient boosting under nested cross-validation; the logistic model is deployed because discrimination is the same and it can be explained exactly.
 
-</div>
-
----
-
-> **MedXAI is a research and educational tool. It is not a medical device, has not been clinically validated, and must not be used to make health decisions. If you have a medical concern, consult a licensed clinician.**
-
----
-
-## What this is
-
-MedXAI is one product that does three things and does them rigorously:
-
-1. **Predict** — multi-modal medical AI: classifies medical images and interprets structured medical reports / clinical features.
-2. **Explain** — every prediction ships with at least two complementary XAI methods plus a quantitative faithfulness score. Saliency is treated as a hypothesis, not proof.
-3. **Educate** — a curated **Wellness Atlas** of preventive-health knowledge (plastics, cookware, water, food, alcohol, air, sleep, micronutrients, screening calendars, red-flag symptoms). Every article is human-curated from cited primary sources.
-
-This is a **portfolio + research artifact**, deployed to HF Spaces (Streamlit + FastAPI) and Vercel (Next.js landing). It is also an MSc-application piece: model cards, datasheets, a 6–8-page IEEE-style paper, ablations, fairness analysis, and a reproducibility statement live in this repo alongside the code.
-
-The full specification is in [`MEDXAI_PROMPT.md`](MEDXAI_PROMPT.md) — that document is the single source of truth for the project. The phased plan is in [`docs/PLAN.md`](docs/PLAN.md).
-
----
-
-## What this is NOT
-
-- Not a CE/FDA-cleared diagnostic device.
-- Not a substitute for a clinician.
-- Not trained on private patient data — only public, license-permitting, de-identified datasets.
-- Not aiming for SOTA on any single benchmark — the contribution is **integration + explainability + curated wellness knowledge + reproducibility**.
-- Not auto-generating awareness content with an LLM. Every Wellness Atlas article is human-reviewed against cited primary sources.
-
----
-
-## Quickstart
-
-> Phase 0 scaffolding only. The commands below will fill out as later phases land.
-
-```bash
-# 1. Install uv (https://docs.astral.sh/uv/) and Python 3.11
-# 2. Sync the project
-uv sync --all-extras
-
-# 3. Install pre-commit hooks
-uv run pre-commit install
-
-# 4. Lint / type-check / test
-make lint    # or:  ./make.ps1 lint        on Windows PowerShell
-make test    # or:  ./make.ps1 test
-```
-
-Heavier commands (`make train`, `make app`, `make docs`, `make paper`) become available as their phases land — see `docs/PLAN.md`.
-
----
-
-## Architecture (target)
-
-```
-Next.js (Vercel) ──┐
-                   ├─► FastAPI (HF Spaces, Docker) ─► Image / Tabular / Lab / Guidance / Wellness
-Streamlit (HF) ────┘
-```
-
-Streamlit is the demo surface. Next.js is the polished landing. Both call the **same** FastAPI backend — no model duplication.
-
----
-
-## Project status
-
-| Phase | Status |
+| Held-out test set (n = 143) | Value [95 % bootstrap CI] |
 |---|---|
-| 0 — Scaffolding | ✅ complete (2026-05-10) |
-| 1 — Data layer | not started |
-| 2 — Tabular MVP (WDBC end-to-end) | not started |
-| 3 — Vision MVP (Kermany pneumonia) | not started |
-| 4 — Vision scale-up (CXR14 / mammo / derm / DR) | not started |
-| 5 — Remaining tabular + lab interpreters | not started |
-| 6 — Wellness Atlas (10 articles) | not started |
-| 7 — API + Next.js | not started |
-| 8 — Deploy + docs + paper | not started |
-| 9 — Polish | not started |
+| ROC-AUC | 0.985 [0.959, 1.000] |
+| PR-AUC | 0.985 [0.961, 1.000] |
+| Brier score | 0.029 [0.012, 0.052] |
+| Sensitivity at threshold 0.514 | 0.925 [0.848, 0.983] |
+| Specificity at threshold 0.514 | 0.989 [0.965, 1.000] |
 
-A daily progress log lives in [`SESSION_LOG.md`](SESSION_LOG.md).
+Nested CV ROC-AUC: logistic 0.995, gradient boosting 0.995. The threshold was set on out-of-fold training predictions for ≥ 95 % sensitivity; on the test set it reached 92.5 % (4 of 53 malignant samples missed) — reported, not hidden.
 
----
+**Explanations:** exact linear SHAP (global and per case; TreeSHAP on the boosting model agrees on 9 of the top-10 features), a closed-form counterfactual (smallest change in the measurements that flips the decision), a faithfulness test (removing the top-5 SHAP features moves predictions 0.104 on average vs 0.028 for 5 random features), and a 200-model bootstrap interval around every probability.
 
-## Documentation
+## Run
+```bash
+uv sync --all-extras
+uv run python -m medxai.fna.train     # metrics → reports/fna_metrics.json, model → models/, demo data → web/model.json
+uv run pytest -q                      # includes tests for preprocessing, prediction, SHAP additivity, counterfactuals
+```
+Hugging Face Space: `space/` (Gradio) — copy `web/model.json` next to `space/app.py` and push to a Space.
 
-- [`MEDXAI_PROMPT.md`](MEDXAI_PROMPT.md) — full project specification (single source of truth).
-- [`docs/PLAN.md`](docs/PLAN.md) — restatement, assumptions, open questions, commit plan.
-- `docs/decisions/` — Architecture Decision Records (ADRs).
-- `docs/` (later: MkDocs Material site) — datasheets, model cards, XAI methodology, evaluation, reproducibility, ethics & limitations.
+## Scope
+The original plan (5 imaging + 8 tabular + 3 lab-report tasks, a Wellness Atlas, a paper) is archived in [`docs/archive/`](docs/archive/). The Wellness Atlas is dropped — health advice needs expert review and carries liability.
 
----
+**Next slice (proposed, not started):** pneumonia detection on paediatric chest X-rays (Kermany et al., CC BY 4.0) with a small CNN fine-tuned from ImageNet weights, patient-level splits, and two explanation methods — Grad-CAM and occlusion sensitivity — compared with a deletion/insertion faithfulness metric, plus a sanity check that explanations change when model weights are randomised.
 
-## License
-
-[MIT](LICENSE). See `MEDXAI_PROMPT.md` Sections 11.4 and 16 for usage limits and the disclaimer that must accompany predictions.
-
----
-
-## Citation
-
-If you use MedXAI in academic work, see [`CITATION.cff`](CITATION.cff). A formal `bibtex` block will be added once the v1.0.0 paper is tagged.
+MIT licence.

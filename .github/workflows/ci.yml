@@ -60,8 +60,6 @@ jobs:
       - name: Theme linter (frontend + streamlit_app)
         run: uv run python -m scripts.lint_theme
 
-      - name: Wellness atlas linter
-        run: uv run python -m scripts.lint_wellness
 
       - name: Upload coverage XML
         if: always()
