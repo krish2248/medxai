@@ -46,3 +46,10 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
 .prose img { max-width: 100%; border: 1px solid var(--line); border-radius: 8px; }
 .foot { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 18px; border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .wf { grid-template-columns: 120px 1fr 4em; font-size: 0.78rem; } }
+/* reserve space for content filled in after model.json loads (no layout shift) */
+#sliders { min-height: 520px; }
+#prob:empty::before { content: '0.000'; visibility: hidden; }
+#interval, #decision { min-height: 1.5em; }
+#waterfall { min-height: 234px; }
+#why { min-height: 3em; }
+#cf { min-height: 4.5em; }
