@@ -69,10 +69,7 @@ changes the plan.
 
 ### Time / cadence
 - Total runway: ~3–4 months elapsed, evenings + weekends.
-- Sessions are intermittent; a `SESSION_LOG.md` will be appended to at the
-  end of every working session (per user instruction).
-- Phase boundaries are hard gates — I will not start Phase N+1 until the
-  user explicitly types "go".
+- Phase boundaries are hard gates.
 
 ### Data
 - All datasets listed in Sections 3.1 and 3.2 are still publicly available
