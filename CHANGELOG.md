@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions CI: ruff, ruff-format, mypy, pytest with coverage XML upload, theme + wellness linters, Docker build (gated on Phase-0 Dockerfiles existing).
 - MkDocs Material skeleton with index, getting-started, architecture pages and the ADR index.
 - Phase-0 Dockerfiles (`docker/api.Dockerfile`, `docker/streamlit.Dockerfile`) + `docker-compose.yml` (api, streamlit, optional jupyter profile).
-- `CONTRIBUTING.md`, `SECURITY.md`, `.env.example`, `SESSION_LOG.md` for ongoing work tracking.
+- `CONTRIBUTING.md`, `SECURITY.md`, `.env.example`.
 
 ### Fixed
 
